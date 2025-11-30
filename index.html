@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Scanner</title>
+    <link rel="stylesheet" href="qr-scanner.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DEVICE QR SCANNER</h1>
+            <p>Scan and manage QR codes to export to XML</p>
+        </div>
+
+        <div class="content">
+            <!-- Setup Form -->
+            <div id="setupForm">
+                <div class="form-group">
+                    <label for="listTitle">Speaker Name</label>
+                    <input type="text" id="listTitle" placeholder="Enter name of Speaker Zone (e.g., PA SL)">
+                </div>
+
+                <div class="form-group">
+                    <label for="numDevices">Number of Devices to Scan</label>
+                    <input type="number" id="numDevices" min="1" placeholder="Enter number of devices">
+                </div>
+
+                <button class="btn-primary" onclick="startScanning()">Start Scanning</button>
+            </div>
+
+            <!-- Scanner Section -->
+            <div id="scannerSection" class="hidden">
+                <div class="camera-permission">
+                    <strong>Camera Access Required</strong>
+                    <p style="margin-top: 8px; font-size: 14px;">This app needs camera access to scan QR codes. If prompted, please allow camera permissions in your browser settings.</p>
+                    <p style="margin-top: 8px; font-size: 13px; color: #856404;"><strong>Scanning Tips for Small QR Codes:</strong><br>
+                    • Camera uses 2x zoom by default for easier scanning<br>
+                    • Center the small QR code in the scan box<br>
+                    • Position QR code 4-8 inches from camera<br>
+                    • Use flashlight for better clarity in low light<br>
+                    • Hold steady and wait for autofocus</p>
+                </div>
+
+                <div class="form-group" id="cameraSelection" style="margin-bottom: 20px;">
+                    <label for="cameraSelect">Select Camera (if multiple available)</label>
+                    <select id="cameraSelect" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px;">
+                        <option value="">Loading cameras...</option>
+                    </select>
+                </div>
+
+                <div class="scan-status">
+                    <h3>Scanning Progress</h3>
+                    <p id="scanCount">Scanned: 0 / 0</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="reader"></div>
+
+                <div id="duplicateAlert" class="duplicate-alert hidden">This QR code has already been scanned!</div>
+
+                <div style="margin: 20px 0;">
+                    <button class="btn-primary" onclick="toggleFlashlight()" id="flashlightBtn">Turn On Flashlight</button>
+                </div>
+
+                <button class="btn-primary" onclick="skipCurrentScan()">Skip This Device</button>
+                <button class="btn-secondary" onclick="stopAndReturn()">Stop Scanning & Return</button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <h2 style="margin-bottom: 20px; color: #333;">Scanned Results</h2>
+                <p style="margin-bottom: 20px; color: #666;">Review and edit your scanned data below:</p>
+                
+                <div id="scannedList" class="scanned-list"></div>
+
+                <button class="btn-success" onclick="saveToXML()">Save to XML</button>
+                <button class="btn-secondary" onclick="resetApp()">Start New Scan</button>
+
+                <div id="successMessage" class="success-message hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="qr-scanner.js"></script>
+</body>
+</html>
